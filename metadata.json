@@ -1,0 +1,6 @@
+{
+  "name": "Arithmo Edge — Competitive Mathematics & Olympiad Ecosystem",
+  "description": "The World's First Real-Time ELO-Rated Competitive Mathematics & Olympiad Mega-Ecosystem. Executive 3-Page Summary & 13-Portal Gateway. Powered by Olympiad Edge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
