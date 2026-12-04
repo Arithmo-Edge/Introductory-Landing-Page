@@ -1,28 +1,22 @@
 name: Build, Validate & Deploy to GitHub Pages
 
 on:
-  # main ব্রাঞ্চে কোড পুশ করলে অটোমেটিক চলবে
   push:
     branches: ["main"]
-  # কোনো Pull Request আসলে কোড চেক করবে
   pull_request:
     branches: ["main"]
-  # Actions ট্যাব থেকে ম্যানুয়ালি চালানোর অপশন
   workflow_dispatch:
 
-# GitHub Pages-এ ডিপ্লয় করার জন্য প্রয়োজনীয় পারমিশন
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# একই সময়ে একাধিক ডিপ্লয়মেন্ট ওভারল্যাপ হওয়া আটকাবে
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Job 1: ফাইল চেক ও বিল্ড (এটিই কমিটের পাশে ✓ বা ✗ দেখাবে)
   build-and-validate:
     runs-on: ubuntu-latest
     steps:
@@ -49,16 +43,20 @@ jobs:
           npm ci || npm install
           npm run build --if-present
 
+      - name: Prepare clean site folder
+        run: |
+          mkdir -p _site
+          cp -r * _site/
+          rm -rf _site/_site
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # যদি প্রজেক্টে dist বা build ফোল্ডার তৈরি হয় তবে সেটি নেবে, নাহলে পুরো রুট ফোল্ডার নেবে
-          path: '.'
+          path: '_site'
 
-  # Job 2: লাইভ সাইটে ডিপ্লয় করা (শুধুমাত্র main ব্রাঞ্চে পুশ হলে)
   deploy:
     if: github.ref == 'refs/heads/main'
     environment:
