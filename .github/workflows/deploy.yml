@@ -23,31 +23,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check critical HTML files exist
-        run: |
-          if [ ! -f "index.html" ]; then
-            echo "Error: index.html is missing!"
-            exit 1
-          fi
-          echo "All critical files verified successfully."
-
-      - name: Setup Node.js (if package.json exists)
-        if: hashFiles('package.json') != ''
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Install dependencies & Build (if package.json exists)
-        if: hashFiles('package.json') != ''
+      - name: Install dependencies & Build
         run: |
-          npm ci || npm install
-          npm run build --if-present
-
-      - name: Prepare clean site folder
-        run: |
-          mkdir -p _site
-          cp -r * _site/
-          rm -rf _site/_site
+          npm install --legacy-peer-deps
+          npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -55,7 +39,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: './dist'
 
   deploy:
     if: github.ref == 'refs/heads/main'
