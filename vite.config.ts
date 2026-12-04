@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -32,6 +33,13 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(faviconSrc)) {
             fs.copyFileSync(faviconSrc, faviconDest);
           }
+          for (const rootFile of ['sitemap.xml', 'robots.txt']) {
+            const src = path.resolve(__dirname, rootFile);
+            const dest = path.resolve(distDir, rootFile);
+            if (fs.existsSync(distDir) && fs.existsSync(src)) {
+              fs.copyFileSync(src, dest);
+            }
+          }
         },
       },
     ],
@@ -50,6 +58,9 @@ export default defineConfig(() => {
       },
     },
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true as const,
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },

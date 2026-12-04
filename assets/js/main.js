@@ -591,6 +591,182 @@
       });
     }
 
+    // Page 1: 100 Canonical ELO Ranks & Divisions (Tracks #16-#20 Selector)
+    const trackButtons = document.querySelectorAll("[data-track-select]");
+    const trackDetail = document.getElementById("ae-track-detail");
+    const trackData = {
+      t16: {
+        kicker: "Track #16 · Overall All-Rounder ELO (10 Tiers)",
+        color: "#00F0FF",
+        subtitle:
+          "Aggregate cross-domain standing spanning all five core arenas from entry to Absolute Continuum.",
+        items: [
+          { name: "01. Null-Set Neophyte", range: "0–599" },
+          { name: "02. Axiomatic Postulant", range: "600–899" },
+          { name: "03. Lemma Synthesizer", range: "900–1199" },
+          { name: "04. Corollary Arbiter", range: "1200–1499" },
+          {
+            name: "05. Forge Conjecturist",
+            range: "1500–1799 · Unlocks 1500+ Arithmo Forge",
+          },
+          { name: "06. Isomorphic Polymath", range: "1800–2099" },
+          { name: "07. Hilbertian Architect", range: "2100–2399" },
+          { name: "08. Gödelian Sovereign", range: "2400–2699" },
+          { name: "09. Langlands Unifier", range: "2700–2999" },
+          { name: "10. Absolute Continuum", range: "3000+" },
+        ],
+      },
+      t17: {
+        kicker: "Track #17 · Championship ELO (8 Tiers)",
+        color: "#F43F5E",
+        subtitle:
+          "Bracket progression powering the Sunday Mega Arena and Top 128 World Cup seeding.",
+        items: [
+          { name: "01. Stochastic Seed", range: "Rounds 1–6" },
+          { name: "02. Asymptotic Contender", range: "0–399" },
+          { name: "03. Determinant Duelist", range: "400–699" },
+          { name: "04. Eigenvalue Tactician", range: "700–999" },
+          { name: "05. Invariant Laureate", range: "1000–1299" },
+          { name: "06. Cauchy Vanguard", range: "1300–1599" },
+          { name: "07. Fields Paragon", range: "1600–1899" },
+          { name: "08. Omega Olympiad Apex", range: "1900+" },
+        ],
+      },
+      t18: {
+        kicker: "Track #18 · Contribution ELO (7 Tiers)",
+        color: "#10B981",
+        subtitle:
+          "Earned through KaTeX Topic Blogs, Dual Guidebook authoring, Find the Flaw audits, and Forge Schema v1.2.",
+        items: [
+          { name: "01. Margin Annotator", range: "0–24" },
+          { name: "02. KaTeX Formalist", range: "25–74" },
+          { name: "03. Proof Exegete", range: "75–149" },
+          { name: "04. Forge Problem-Smith", range: "150–299" },
+          { name: "05. Bourbaki Chronicler", range: "300–499" },
+          { name: "06. Principia Curator", range: "500–799" },
+          { name: "07. Alexandrian Fellow", range: "800+" },
+        ],
+      },
+      t19: {
+        kicker: "Track #19 · HQ Merit ELO (5 Tiers)",
+        color: "#8B5CF6",
+        subtitle:
+          "Canonical 5-Tier Monotonic HQ Officer Merit Ladder (100+ to 1000+) governed by the 3-Gate Induction Protocol.",
+        items: [
+          { name: "Tier 01 · Core Sentinel", range: "100+ HQ Merit ELO" },
+          {
+            name: "Tier 02 · Induction Gate I Officer",
+            range: "Monotonic Verification",
+          },
+          {
+            name: "Tier 03 · Induction Gate II Officer",
+            range: "Audit Defense Quorum",
+          },
+          {
+            name: "Tier 04 · Induction Gate III Officer",
+            range: "Architectural Stewardship",
+          },
+          {
+            name: "Tier 05 · Prime Sovereign (👑)",
+            range: "1000+ · Up to 100% Unlimited Perks",
+          },
+        ],
+      },
+      t20: {
+        kicker:
+          "Track #20 · Dual-Layer Academy ELO (3 Group Divisions + 7 Member Ranks = 10 Tiers)",
+        color: "#F59E0B",
+        subtitle:
+          "Institutional guild division ratings paired with individual @username-academyname member ranks.",
+        groups: [
+          {
+            heading: "3 Group Divisions",
+            rows: [
+              { name: "Division I — Rising Guild", range: "0–5,499" },
+              { name: "Division II — Premier League", range: "5,500–8,999" },
+              { name: "Division III — Sovereign Citadel", range: "9,000+" },
+            ],
+          },
+          {
+            heading: "7 Member Ranks (@username-academyname)",
+            rows: [
+              { name: "01. Induction Cohort", range: "0–99" },
+              { name: "02. Basis Vector", range: "100–249" },
+              { name: "03. Orthogonal Pillar", range: "250–449" },
+              { name: "04. Tensor Anchor", range: "450–699" },
+              { name: "05. Topological Core", range: "700–999" },
+              { name: "06. Galois Vanguard", range: "1000–1399" },
+              { name: "07. Sovereign Prime", range: "1400+" },
+            ],
+          },
+        ],
+      },
+    };
+
+    if (trackButtons.length && trackDetail) {
+      trackButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-track-select");
+          const td = trackData[key];
+          if (!td) return;
+          trackButtons.forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+
+          if (td.groups) {
+            const groupsHtml = td.groups
+              .map(
+                (g) => `
+                <div class="mb-4 last:mb-0">
+                  <div class="text-xs font-semibold text-amber-300 ae-mono mb-2">${g.heading}</div>
+                  <div class="ae-tier-grid">
+                    ${g.rows
+                      .map(
+                        (r) => `
+                        <div class="ae-tier-card">
+                          <span class="text-xs sm:text-sm font-semibold text-white">${r.name}</span>
+                          <span class="text-xs ae-mono text-cyan-300">${r.range}</span>
+                        </div>`,
+                      )
+                      .join("")}
+                  </div>
+                </div>`,
+              )
+              .join("");
+
+            trackDetail.innerHTML = `
+              <div class="ae-kicker" style="color:${td.color}">
+                <span>${td.kicker}</span>
+              </div>
+              <p class="text-slate-300 text-xs sm:text-sm mb-4">${td.subtitle}</p>
+              ${groupsHtml}
+            `;
+          } else {
+            const itemsHtml = td.items
+              .map(
+                (item) => `
+                <div class="ae-tier-card">
+                  <span class="text-xs sm:text-sm font-semibold text-white">${item.name}</span>
+                  <span class="text-xs ae-mono text-cyan-300">${item.range}</span>
+                </div>`,
+              )
+              .join("");
+
+            trackDetail.innerHTML = `
+              <div class="ae-kicker" style="color:${td.color}">
+                <span>${td.kicker}</span>
+              </div>
+              <p class="text-slate-300 text-xs sm:text-sm mb-4">${td.subtitle}</p>
+              <div class="ae-tier-grid">${itemsHtml}</div>
+            `;
+          }
+        });
+      });
+    }
+
     // Page 2: Founding Academy 25% Discount & 60s Wallet Checkout Grace Simulator
     const pkgButtons = document.querySelectorAll("[data-pkg-tier]");
     const pkgOut = document.getElementById("ae-academy-calc");
@@ -694,7 +870,7 @@
         title: "V1.0–V1.3 · Foundation Core (Dec 16 – Dec 19, 2026)",
         accent: "#00F0FF",
         summary:
-          "Core portal deployment, Arithmo-Core-SDK (engine.js), 5 Core Arenas initialization, 60-tier rating engine, and Shadow Bot Spark–Vanguard calibration.",
+          "Core portal deployment, Arithmo-Core-SDK (engine.js), 5 Core Arenas initialization, 100-tier rating engine, and Shadow Bot Spark–Vanguard calibration.",
       },
       v2: {
         title: "V2.0–V2.3 · BdMO Warm-Ups & AI Matrix (Dec 20 – Dec 24, 2026)",
